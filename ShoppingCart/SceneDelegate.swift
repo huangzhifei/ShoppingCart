@@ -16,7 +16,22 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        
+        // 1. 将 scene 安全转换为 UIWindowScene
+        guard let windowScene = (scene as? UIWindowScene) else { return }
+        
+        // 2. 初始化 window 并关联 windowScene
+        let window = UIWindow(windowScene: windowScene)
+        
+        // 3. 设置根控制器（建议套一层 UINavigationController 方便后续跳转）
+        let rootVC = ViewController()
+        
+        let nav = UINavigationController(rootViewController: rootVC)
+        window.rootViewController = nav
+        
+        // 4. 持有 window 并设为可见
+        self.window = window
+        window.makeKeyAndVisible()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
